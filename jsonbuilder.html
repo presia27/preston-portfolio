@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Builder</title>
+</head>
+<body>
+  <form>
+    <textarea id="inText" name="inText" rows="10" cols="100">
+    </textarea>
+    <br />
+    <button type="button" id="btnConvert">Convert</button>
+  </form>
+
+  <p>
+    <code id="outCode" style="border: 1px solid grey">
+
+    </code>
+  </p>
+  
+  <script>
+    const txt = document.getElementById("inText");
+    const outCode = document.getElementById("outCode");
+    const btnConvert = document.getElementById("btnConvert");
+
+    btnConvert.addEventListener("click", () => {
+      const txtVal = txt.value;
+      outCode.innerHTML = JSON.stringify(txtVal);
+    })
+  </script>
+</body>
+</html> 

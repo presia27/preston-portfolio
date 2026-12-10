@@ -53,6 +53,110 @@ interface ContributorSection {
 
 export const projects: ProjectDescription[] = [
   {
+    id: 14,
+    featured: true,
+    title: "CableNET 2.0",
+    role: "Back end developer",
+    association: "Personal Project",
+    client: null,
+    stack: ["Go", "HTML", "ffmpeg"],
+    startDate: "2026-09-01",
+    endDate: "2026-11-26",
+    projectPage: "https://github.com/presia27/cablenet",
+    liveSite: null,
+    synopsis: "Manage the transcoding of multiple live video feeds. Re-encode and re-mux live streams into HLS format suitable for web delivery and manage them through an API.",
+    longDescription: "Re-encode and repackage live feeds from any format supported by the transcoding tool FFmpeg into the HTTP Live Streaming (HLS) format suitable for delivery to a web client. This tool allows you to manage multiple live feeds with start and stop capability accessible through an API and web portal. Configuration of different feeds is manageable through a JSON file. THIS SOFTWARE IS FOR \"RESEARCH PURPOSES\". ENSURE YOU HAVE THE PROPER RIGHTS TO REDISTRIBUTE ANY FEEDS YOU PROCESS THROUGH THIS PROGRAM.",
+    contributions: [
+      'Wrote code using Go concurrency patterns to start and stop video feeds specified in a JSON file using FFmpeg as a transcoding engine and muxer',
+      'Wrote utilities to build a command line string compatible with FFmpeg',
+      'Wrote a simple HTTP API for controlling the feeds on the server (also in Go)'
+    ],
+    images: {
+      cardImage: "#",
+      bannerImage: {
+        url: "#",
+        altText: ""
+      },
+      gallery: []
+    },
+    contributors: [
+      {
+        name: 'Preston Sia',
+        url: 'https://github.com/presia27/'
+      }
+    ],
+    pageDetails: [
+      {
+        section: '',
+        title: 'Context',
+        description: 'Several years ago, I sought to develop a system to stream TV signals over my home network. Inspired by many apps that cable and satellite companies use, I wanted to be able to do this in my home using my antenna. While tuning software exists, the live streams that such software provides are sometimes difficult to work with. At the time, about a year before I officially began studying computer science, I used a hodgepodge of different frameworks to build a web based streaming system out of Python Flask, nginx (for receiving RTMP streams), HTML/JavaScript, and even Node for websockets in an attempt to monitor active viewers to determine when to start and stop streams. The transcoding itself was controlled by me opening up a terminal window on the computer I was using. If anything stopped working, I\'d have to physically go to that system (or use SSH I suppose) and restart the FFmpeg process. This system, despite its messiness, actually worked, albeit unreliably. In fact, it was so unreliable that I decided to shelve it. In the time since, I spent a lot of time working on other projects, but I always wanted to return to this with newfound knowledge of APIs and software engineering principles. This project is essentially a reboot of the old "Cablenet" as "Cablenet 2.0" which I detail below.',
+        subcontent: []
+      },
+      {
+        section: 'Problem 1',
+        title: 'Video Feed Access Conflicts',
+        description: "Consider this from a context of running a TV tuner server over a LAN (think TVHeadend or perhaps one of those HD HomeRun boxes). These devices have \"tuners\" inside them, and each \"tuner\" can tune to a single mux (physical channel as we call them here in the US) at a time. Each mux, however, may have multiple services.",
+        subcontent: [
+          {
+            type: "listpoint",
+            heading: "Too many users",
+            content: "If everyone is watching a program on a different mux, and there are more people watching than there are tuners, at least one person would fail to load their desired content."
+          },
+          {
+            type: "listpoint",
+            heading: "Hoarders",
+            content: "Without limited ways to control access, someone could easily cling to one of the feeds, reserving a tuner when other people want to watch. Software like TVHeadend supports controlling access to who can access the server or watch video feeds, but necessarily which ones or for how long, at least to my knowledge. Even then, it's desirable to me to have control on what content is available at a given time."
+          }
+        ]
+      },
+      {
+        section: 'Problem 2',
+        title: 'Bandwidth Issues',
+        description: "By default, the pass-through streams are not re-encoded and exist as high-bandwidth MPEG-2 Transport Streams, about 6-12 Mbps per High-Definition service. This may not be suitable in networks with limited upload speeds. TVHeadend has a built in re-encoder, but using it often results in poor picture quality with limited adjustments." ,
+        subcontent: []
+      },
+      {
+        section: 'Goals',
+        title: 'Controlled Access and Real-time Transcoding',
+        description: "Provide an acceptable quality real-time video feed via a transcoding system that re-encodes the passthrough TVHeadend service feed of the available services. This must balance quality and bandwidth requirements, and should be flexible for tuning based on the underlying hardware. Latency should be low enough to be near live. Additionally, access to different muxes must be controlled. Here's what I've considered:",
+        subcontent: [
+          {
+            type: "listpoint",
+            heading: "Active monitoring of usage",
+            content: "Make all services available and track who is actively using them, perhaps with time limits. Tracking active viewers was the attempted approach during the first version of CableNET. Viewing occurred in a web browser, and websockets was used to monitor who was actively watching. In theory the backend would halt transcoding the feed when a user stopped watching, freeing the tuner. This did not work well, as tracking who was actively using the web-based service was unreliable. Additionally, if multiple people were watching the same feed, both would need to relinquish access to free the tuner for another user who wanted to watch something else."
+          },
+          {
+            type: "listpoint",
+            heading: "Direct Control",
+            content: "Directly control which feeds are available for users to access. If there is only 1 tuner, only offer one feed to users. This singular feed can be changed to different TVHeadend video services at the administrator's discretion. This is less flexible but much simpler and more reliable, and the strategy I went with."
+          }
+        ]
+      },
+      {
+        section: 'Results and Takeaways',
+        title: 'A learning experience and practical service',
+        description: "The (mostly) finished product still lacks a few minor features, but is able to perform the minimum required tasks properly. It is capable of transcoding multiple live feeds at a time from a variety of sources. I tested this on some publicly available news feeds, as well as a USB TV tuner as an alternate source of live linear programming. Throughout this project, focusing on the back end has challenged me to learn and practice a different set of skills than usual. Overall, I'm happy with how the project turned out, both from a learning experience and from a practical standpoint. The next step for me will be to deploy this onto a home server to actually make use of this program.",
+        subcontent: [
+          {
+            type: "listpoint",
+            heading: "Concurrency",
+            content: "The most challenging aspect for me was concurrency. I had learned a little about concurrency in a college course, but I hadn't really practiced it outside of the pristine instructions from my professors. Go concurrency of course, is much easier than concurrency in plain C with Goroutines and channels making the process a lot easier, perhaps even enjoyable once you get the hang of it."
+          },
+          {
+            type: "listpoint",
+            heading: "AI for front end",
+            content: "Another departure from my usual flow was having generative AI do the front end work for the dashboard interface, which is something I typically do myself as a front end developer. This time, however, I decided that it would be a better use of my time to enlist the help of Claude for quick addition for the sole purpose of administrative convenience in controlling live streams. The interface shows admins the list of available streams, and allows them to start or stop them. More features may be added later, but that's where I'm at for now."
+          },
+          {
+            type: "listpoint",
+            heading: "Go APIs",
+            content: "Surprisingly, writing the API took longer to figure out than I anticipated. I chose to use plain old net/http over any frameworks to \"keep things simple\". Perhaps this is a matter of perspective, as the built-in package reduces the need for other frameworks and dependencies, even if it makes the process more involved to write. Squeezing time in to write the API between my other college work and scheduled events wasn't easy either, but it eventually got done. See the GitHub page for more information on the APIs themselves."
+          }
+        ]
+      }
+    ],
+  },
+  {
     id: 13,
     featured: false,
     title: 'VR Home Renovation',
