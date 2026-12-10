@@ -72,7 +72,7 @@ export const projects: ProjectDescription[] = [
       'Wrote a simple HTTP API for controlling the feeds on the server (also in Go)'
     ],
     images: {
-      cardImage: "#",
+      cardImage: "cablenet.png",
       bannerImage: {
         url: "#",
         altText: ""
