@@ -13,7 +13,7 @@ export default function PhotoCard({details}: IPhotoDetails) {
   const [expanded, setExpanded] = useState<boolean>(false);
 
   return (
-    <div
+    <figure
       className={expanded ? `fixed w-full h-full top-0 left-0 bg-neutral-800/90 flex flex-col justify-center` : ``}
     >
         {expanded &&
@@ -34,13 +34,13 @@ export default function PhotoCard({details}: IPhotoDetails) {
           onClick={() => setExpanded(true)}
           unoptimized />
         {expanded && 
-          <div className="text-white text-center">
+          <figcaption className="text-white text-center">
             <p>{details.description}</p>
             <p>Camera: {details.camera}</p>
             {details.film && <p>Film: {details.film}</p>}
-          </div>
+          </figcaption>
         }
         
-    </div>
+    </figure>
   )
 }
