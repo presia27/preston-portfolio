@@ -1,6 +1,7 @@
 'use client';
 
 import { projects } from '../../data/projects';
+import Image from 'next/image';
 
 export function FeaturedProjects() {
   const featuredProjects = projects.filter((project) => project.featured === true); // todo sort by id
@@ -12,12 +13,13 @@ export function FeaturedProjects() {
           <div key={project.id} className='flex flex-col md:flex-row gap-2 md:gap-8 mb-12 md:mb-6 min-h-36.25'>
             <div className='min-w-48.5'>
               {project.images.cardImage && project.images.cardImage !== '#' 
-              ? <img
+              ? <Image
                   src={"/cardimg/" + project.images.cardImage}
                   alt={`Screenshot of ${project.title}`}
                   className='rounded-2xl border border-accent-darker'
                   width="194"
                   height="145"
+                  unoptimized
                 />
               : <div className='w-48.5 h-36.25 bg-accent-lighter border border-accent-darker rounded-2xl'></div>}
               

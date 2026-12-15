@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import Image from "next/image"
 
 export const metadata: Metadata = {
   title: 'About Me'
@@ -34,12 +35,13 @@ export default function AboutPage() {
           </div>
           <div className="order-1 sm:order-2">
             <figure className="max-w-87.5 h-auto">
-              <img
+              <Image
                 src="/psportrait_2026_crop.jpg"
                 alt="Preston, standing at the bottom of a waterfall and rocky cliff at Little Mashel Falls near Eatonville"
                 width="350"
                 height="350"
                 className="object-center"
+                unoptimized
               />
               <figcaption className="text-[14px] text-center italic">Preston at Little Mashel Falls</figcaption>
             </figure>

@@ -1,10 +1,11 @@
 'use client';
 
 import dayjs from 'dayjs';
+import Image from 'next/image';
+
 /**
  * For displaying project information in depth as part of a list.
  */
-
 import { ProjectDescription } from '../../data/projects';
 
 interface IProjectDetailCard {
@@ -16,12 +17,13 @@ export function ProjectDetailCard({project}: IProjectDetailCard) {
     <div key={project.id} className='flex flex-col md:flex-row gap-2 md:gap-8 mb-16 md:mb-8 min-h-36.25'>
       <div className='min-w-48.5'>
         {project.images.cardImage && project.images.cardImage !== '#' 
-          ? <img
+          ? <Image
               src={"/cardimg/" + project.images.cardImage}
               alt={`Screenshot of ${project.title}`}
               className='rounded-2xl border border-accent-darker'
               width="194"
               height="145"
+              unoptimized
             />
           : <div className='w-48.5 h-36.25 bg-accent-lighter border border-accent-darker rounded-2xl'></div>}
         

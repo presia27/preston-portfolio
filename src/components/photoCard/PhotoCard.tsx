@@ -30,7 +30,7 @@ export default function PhotoCard({details}: IPhotoDetails) {
           src={`${BASE}/${details.href}`}
           alt={details.alt} width={details.width}
           height={details.height}
-          className={expanded ? `h-4/5 w-auto align-middle ml-auto mr-auto` : `w-3/4 lg:max-h-72 lg:w-auto`}
+          className={expanded ? `max-h-4/5 w-auto align-middle ml-auto mr-auto` : `w-3/4 lg:max-h-72 lg:w-auto`}
           onClick={() => setExpanded(true)}
           unoptimized />
         {expanded && 
